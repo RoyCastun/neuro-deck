@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.scripts/
+*.log
+.env*
+coverage/
+*.tsbuildinfo
+.DS_Store
+.vscode/
+.idea/
+*.tmp
+*.swp

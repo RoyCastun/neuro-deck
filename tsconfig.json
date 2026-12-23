@@ -1,0 +1,7 @@
+{
+  "extends": "./tsconfig.sim.json",
+  "compilerOptions": {
+    "lib": ["ES2022", "DOM", "DOM.Iterable"], "types": ["vite/client", "node"], "jsx": "react-jsx"
+  },
+  "include": ["src", "scripts", "tests", "vite.config.ts", "vite.scripts.config.ts"]
+}
