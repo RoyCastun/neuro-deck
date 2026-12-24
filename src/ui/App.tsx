@@ -116,7 +116,7 @@ export function App() {
           </label>
           <label className="row"><span>Térmica</span>
             <select value={config.thermalScale}
-              onChange={(e) => update({ thermalScale: e.target.value as RunConfig['thermalScale'] })}>
+              onChange={(e) => restart({ thermalScale: e.target.value as RunConfig['thermalScale'] })}>
               <option value="didactic">Escalada</option>
               <option value="physical">Física aprox.</option>
             </select>

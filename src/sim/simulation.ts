@@ -113,10 +113,9 @@ export class Simulation {
   }
 
   /** Cambios en vivo. Reinicia el controlador, no la red. */
-  reconfigure(c: { mode?: Mode; opsin?: OpsinKind; thermalScale?: ThermalScale; control?: Params['control'] }): void {
+  reconfigure(c: { mode?: Mode; opsin?: OpsinKind; control?: Params['control'] }): void {
     if (c.mode) this.mode = c.mode;
     if (c.opsin) this.opsin = c.opsin;
-    if (c.thermalScale) this.thermalScale = c.thermalScale;
     if (c.control) this.params = { ...this.params, control: c.control };
     this.controller = createController(this.mode, this.params, this.opsin, this.kappa);
     this.cmd = 0;
