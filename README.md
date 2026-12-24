@@ -4,9 +4,9 @@ Simulador 3D de optogenética en circuito cerrado. Una red cortical de 300 neuro
 
 **Demo:** https://roycastun.github.io/neuro-deck/ · **Repositorio:** https://github.com/RoyCastun/neuro-deck
 
-<!-- GIF DE PORTADA: docs/demo.gif aún no existe. Cuando lo grabes, sustituye este comentario por:
 ![Neuro-Deck conteniendo una tormenta con el modo MPC](docs/demo.gif)
--->
+
+*Tormenta con MPC, de t ≈ 1.5 a 6.5 s a velocidad 1×. Para la grabación se ocultó la columna de controles.*
 
 > **Uso exclusivamente educativo y de investigación computacional.** No es un dispositivo médico y no sirve para diseñar protocolos experimentales in vivo. La interfaz muestra por defecto **«ΔT escalada (modelo didáctico)»**: la temperatura está exagerada unas 5 veces (ver [Límites](#límites-conocidos)).
 
@@ -129,7 +129,7 @@ J = Σ w_R·max(0, r − R_ref)² + w_u(u/I_max)² + w_Δ(Δu/I_max)² + w_T·ma
 
 ## Límites conocidos
 
-- **Temperatura:** a 15 mW/mm², una fibra de 0.1 mm de radio emite unos 0.47 mW y una cota simple por conducción da ≲ 0.35 °C a 0.2 mm. La escala didáctica, activa por defecto (κ = 0.12 °C por mW/mm², unas 5 veces la aproximada), la exagera para que el limitador tenga función. La UI permite pasar a una escala física aproximada (κ = 0.023).
+- **Temperatura:** a 15 mW/mm², una fibra de 0.1 mm de radio emite unos 0.47 mW y una cota simple por conducción da ≲ 0.35 °C a 0.2 mm. La escala didáctica, activa por defecto (κ = 0.12 °C por mW/mm², unas 5 veces la aproximada), la exagera para que el limitador tenga función. La UI permite pasar a una escala física aproximada (κ = 0.023); el cambio reinicia la corrida para no mezclar escalas.
 - **Luz innecesaria:** en reposo, las fluctuaciones rozan la consigna y PID y MPC gastan de media unos 0.7–0.8 mW/mm² antes de la crisis.
 - **Dispersión óptica:** `S = 11.2 mm⁻¹` se atribuye habitualmente a Aravanis et al. 2007, pero no se ha contrastado con el texto original.
 - **Opsina ámbar:** es una bomba fenomenológica, no un modelo cinético publicado.
